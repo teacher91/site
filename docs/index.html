@@ -3,140 +3,177 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f1f0e6">
-    <meta name="description" content="Un atelier simple pour transformer une idée en consigne claire, structurée et prête à utiliser avec votre assistant IA.">
-    <title>Clair — donnez une forme à vos idées</title>
+    <meta name="theme-color" content="#f4f2ec">
+    <meta name="description" content="Diagnostiquez la structure de vos prompts et comparez deux versions sur les mêmes cas de test, sans API ni envoi de données.">
+    <title>Prompt Lab — tester, comparer, améliorer</title>
     <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
+    <script type="module" src="./app.mjs"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Clair, accueil">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2" stroke="currentColor" stroke-width="2.4"/>
-            <circle cx="16" cy="16" r="4.3" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-name">clair<span class="brand-period">.</span></span>
-        <span class="brand-caption">atelier de consignes</span>
+      <a class="brand" href="#top" aria-label="Prompt Lab, accueil">
+        <span class="brand-mark" aria-hidden="true">P<span>/</span></span>
+        <span class="brand-name">PROMPT<br>LAB</span>
       </a>
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#methode">La méthode</a>
-        <a href="#atelier">L’atelier</a>
-        <a class="nav-action" href="#atelier">Écrire une consigne <span aria-hidden="true">↘</span></a>
+        <a href="#atelier">Variantes</a>
+        <a href="#tests">Évaluations</a>
+        <a class="nav-action" href="#atelier">Ouvrir le labo <span aria-hidden="true">↘</span></a>
       </nav>
     </header>
 
     <main id="contenu">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Un outil simple, sans compte</p>
-          <h1 id="hero-title">Une idée nette.<br>Une réponse <em>utile.</em></h1>
-          <p class="hero-intro">Donnez un peu de structure à votre demande. Clair transforme votre intention en consigne prête à être reprise par votre assistant IA.</p>
-          <a class="button button-dark" href="#atelier">Composer une consigne <span aria-hidden="true">↓</span></a>
-          <p class="hero-note">Vos mots restent dans votre navigateur. Aucun modèle d’IA n’est appelé.</p>
+          <p class="eyebrow"><span class="eyebrow-mark">01</span> PROMPT ENGINEERING / LABORATOIRE LOCAL</p>
+          <h1 id="hero-title">Moins de devinettes.<br><em>Plus de preuves.</em></h1>
+          <p class="hero-intro">Un bon prompt se construit par itérations. Gardez une version de référence, changez une chose à la fois et vérifiez les deux sur les mêmes cas.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#atelier">Préparer mes variantes <span aria-hidden="true">↓</span></a>
+            <span class="offline-label"><span aria-hidden="true">●</span> Sans clé API</span>
+          </div>
+          <p class="hero-footnote">Le diagnostic est heuristique. Les sorties de modèle sont collées par vous, pas générées ici.</p>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-core"><span>idée</span><span class="core-arrow">→</span><strong>clarté</strong></div>
-          <span class="visual-index">ÉTUDE N° 01 <i></i> 2026</span>
-          <span class="visual-side-note">DU FLOU<br>AU FAISABLE</span>
-          <span class="visual-cross cross-one">+</span>
-          <span class="visual-cross cross-two">+</span>
+        <div class="hero-board" aria-label="Illustration de comparaison entre une version de référence et une variante">
+          <div class="board-top"><span>PROTOCOLE / 02</span><span>ITÉRATION CONTRÔLÉE</span></div>
+          <div class="board-track">
+            <div class="board-version"><span class="version-label">RÉFÉRENCE</span><strong>A</strong><span>prompt actuel</span></div>
+            <span class="board-delta" aria-hidden="true">Δ</span>
+            <div class="board-version board-version-new"><span class="version-label">VARIANTE</span><strong>B</strong><span>un changement</span></div>
+          </div>
+          <div class="board-rule"><span></span><p>MÊMES CAS<br>MÊMES ASSERTIONS</p><span></span></div>
+          <div class="board-index">TESTER <b>→</b> OBSERVER <b>→</b> AJUSTER</div>
+          <span class="board-corner" aria-hidden="true">✳</span>
         </div>
       </section>
 
-      <section class="method section-wrap" id="methode" aria-labelledby="method-title">
+      <section class="source-note section-wrap" aria-label="État de la documentation officielle">
+        <span class="source-tag">À SAVOIR</span>
+        <p>La documentation OpenAI indique que l’ancien Prompt Optimizer du Dashboard a été retiré le 30 novembre 2026. La méthode proposée ici suit la voie documentée : établir un test de référence, modifier un élément et comparer sur les mêmes cas.</p>
+        <a href="https://developers.openai.com/api/docs/guides/prompt-optimizer" target="_blank" rel="noreferrer">Lire la documentation <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="method section-wrap" aria-labelledby="method-title">
         <div class="section-heading">
-          <p class="eyebrow">Une structure, pas une formule magique</p>
-          <h2 id="method-title">Quatre repères<br>pour mieux demander.</h2>
+          <p class="eyebrow"><span class="eyebrow-mark">02</span> UNE BOUCLE QUI APPREND</p>
+          <h2 id="method-title">Une hypothèse.<br>Un test équitable.</h2>
         </div>
-        <div class="method-list">
-          <article class="method-item">
-            <span class="method-number">01</span>
-            <div><h3>L’intention</h3><p>Que voulez-vous obtenir, précisément ?</p></div>
-          </article>
-          <article class="method-item">
-            <span class="method-number">02</span>
-            <div><h3>Le contexte</h3><p>Quelles informations changent la réponse ?</p></div>
-          </article>
-          <article class="method-item">
-            <span class="method-number">03</span>
-            <div><h3>La forme</h3><p>Quel résultat pourrez-vous vraiment utiliser ?</p></div>
-          </article>
-          <article class="method-item">
-            <span class="method-number">04</span>
-            <div><h3>Les limites</h3><p>Que doit-on éviter ou vérifier ?</p></div>
-          </article>
-        </div>
+        <ol class="method-list">
+          <li><span>01</span><div><h3>Figer la référence</h3><p>Conservez le prompt A et les conditions du test.</p></div></li>
+          <li><span>02</span><div><h3>Écrire des cas utiles</h3><p>Incluez demandes courantes, limites et sorties attendues.</p></div></li>
+          <li><span>03</span><div><h3>Changer une chose</h3><p>La variante B teste une hypothèse précise, pas une refonte entière.</p></div></li>
+          <li><span>04</span><div><h3>Comparer puis décider</h3><p>Gardez les assertions fixes et relisez aussi la qualité réelle.</p></div></li>
+        </ol>
       </section>
 
-      <section class="workshop section-wrap" id="atelier" aria-labelledby="workshop-title">
-        <div class="workshop-intro">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> À vous de jouer</p>
-          <h2 id="workshop-title">Posez le<br><em>premier trait.</em></h2>
-          <p>Écrivez votre idée comme elle vient. Choisissez un usage et un format ; l’atelier assemble une base claire que vous pourrez ajuster.</p>
-          <div class="privacy-note">
-            <span class="privacy-icon" aria-hidden="true">↗</span>
-            <p><strong>Local et transparent.</strong><br>La consigne est construite sur cette page, sans envoi à un service externe.</p>
+      <section class="lab section-wrap" id="atelier" aria-labelledby="lab-title">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark">03</span> ATELIER / VARIANTES</p>
+            <h2 id="lab-title">Commencez par le texte.</h2>
+          </div>
+          <p>Les deux prompts restent séparés. A est votre base ; B contient l’unique changement à évaluer.</p>
+        </div>
+
+        <div class="prompt-grid">
+          <article class="prompt-card">
+            <div class="card-heading"><span class="version-chip">A</span><div><h3>Référence</h3><p>Le prompt à battre</p></div><button class="icon-button" type="button" data-copy-version="A" aria-label="Copier le prompt A">Copier</button></div>
+            <label class="sr-only" for="prompt-a">Prompt de référence A</label>
+            <textarea id="prompt-a" maxlength="10000" rows="11" placeholder="Collez ici le prompt actuel. Gardez ses instructions stables pendant la comparaison."></textarea>
+            <div class="text-meta"><span>Version de référence</span><span id="count-a">0 / 10 000</span></div>
+          </article>
+          <article class="prompt-card prompt-card-b">
+            <div class="card-heading"><span class="version-chip version-chip-b">B</span><div><h3>Variante</h3><p>Une hypothèse à tester</p></div><button class="icon-button" type="button" data-copy-version="B" aria-label="Copier le prompt B">Copier</button></div>
+            <label class="sr-only" for="prompt-b">Prompt de variante B</label>
+            <textarea id="prompt-b" maxlength="10000" rows="11" placeholder="Dupliquez A puis modifiez un seul aspect : contexte, format, exemple ou contrainte."></textarea>
+            <div class="text-meta"><span>Version expérimentale</span><span id="count-b">0 / 10 000</span></div>
+          </article>
+        </div>
+
+        <div class="editor-actions">
+          <button class="button button-outline" id="copy-a-to-b" type="button">Copier A vers B <span aria-hidden="true">→</span></button>
+          <button class="button button-outline" id="append-framework" type="button">Ajouter un canevas à B <span aria-hidden="true">＋</span></button>
+          <button class="text-button" id="load-example" type="button">Charger un exemple</button>
+        </div>
+
+        <div class="diagnostic">
+          <div class="diagnostic-heading">
+            <div><p class="eyebrow">LECTURE STRUCTURELLE</p><h3>Des indices, pas une note.</h3></div>
+            <p>Les repères textuels aident à trouver une piste. Ils ne mesurent ni la justesse ni l’utilité d’un prompt.</p>
+          </div>
+          <div class="signal-grid">
+            <section class="signal-column" aria-labelledby="signals-a-title">
+              <h4 id="signals-a-title"><span class="version-chip">A</span> Référence</h4>
+              <ul class="signal-list" id="signals-a"></ul>
+            </section>
+            <section class="signal-column" aria-labelledby="signals-b-title">
+              <h4 id="signals-b-title"><span class="version-chip version-chip-b">B</span> Variante</h4>
+              <ul class="signal-list" id="signals-b"></ul>
+            </section>
           </div>
         </div>
+      </section>
 
-        <div class="workshop-panel">
-          <form id="prompt-form">
-            <div class="form-topline"><span>COMPOSEUR</span><span>01 — 04</span></div>
-            <label for="idea">Votre idée de départ <span class="required-mark" aria-hidden="true">*</span></label>
-            <textarea id="idea" name="idea" rows="4" maxlength="1600" placeholder="Ex. Aide-moi à préparer une présentation claire pour expliquer les énergies renouvelables à des collégiens." required></textarea>
-            <div class="field-meta"><span>Pas besoin de bien formuler.</span><span id="idea-count">0 / 1600</span></div>
+      <section class="bench section-wrap" id="tests" aria-labelledby="tests-title">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark">04</span> BANC D’ESSAI</p>
+            <h2 id="tests-title">Les mêmes épreuves.<br>Les mêmes règles.</h2>
+          </div>
+          <p>Ajoutez des cas représentatifs et des assertions simples. Lancez A et B manuellement dans le même modèle, puis collez les réponses.</p>
+        </div>
 
-            <label for="use-case">À quoi doit servir la réponse ?</label>
-            <select id="use-case" name="useCase">
-              <option value="general">Répondre à une question</option>
-              <option value="writing">Écrire ou reformuler</option>
-              <option value="learning">Expliquer ou apprendre</option>
-              <option value="coding">Concevoir ou déboguer du code</option>
-              <option value="research">Analyser un sujet</option>
-              <option value="visual">Imaginer un visuel</option>
-            </select>
-
-            <label for="context">Contexte utile <span class="optional-label">facultatif</span></label>
-            <textarea id="context" name="context" rows="2" maxlength="800" placeholder="Public, contraintes, ton, éléments à conserver…"></textarea>
-
-            <label for="format">Format attendu</label>
-            <select id="format" name="format">
-              <option value="steps">Étapes claires et actionnables</option>
-              <option value="bullets">Liste courte à puces</option>
-              <option value="table">Tableau comparatif</option>
-              <option value="draft">Une proposition directement rédigée</option>
-            </select>
-
-            <button class="button button-lime submit-button" type="submit">Structurer ma consigne <span aria-hidden="true">↗</span></button>
-            <p class="form-hint">Astuce : ajoutez une contrainte concrète pour guider le résultat.</p>
+        <div class="bench-layout">
+          <form class="test-form" id="test-form">
+            <div class="form-heading"><span class="eyebrow">NOUVEAU CAS</span><span id="case-count">0 / 8</span></div>
+            <label for="case-name">Nom du cas <span class="optional-label">facultatif</span></label>
+            <input id="case-name" maxlength="80" placeholder="Ex. Question courante">
+            <label for="case-input">Entrée à tester <span class="required-mark">*</span></label>
+            <textarea id="case-input" rows="3" maxlength="4000" required placeholder="La même entrée sera ajoutée aux versions A et B."></textarea>
+            <label for="case-include">La sortie doit contenir <span class="optional-label">une règle par ligne</span></label>
+            <textarea id="case-include" rows="2" maxlength="1000" placeholder="Une expression attendue, si elle est indispensable"></textarea>
+            <label for="case-exclude">La sortie ne doit pas contenir <span class="optional-label">une règle par ligne</span></label>
+            <textarea id="case-exclude" rows="2" maxlength="1000" placeholder="Une affirmation ou formulation interdite"></textarea>
+            <button class="button button-dark add-case-button" type="submit">Ajouter ce cas <span aria-hidden="true">＋</span></button>
           </form>
 
-          <section class="result-panel" id="result-panel" aria-labelledby="result-title" hidden>
-            <div class="result-heading">
-              <div><p class="eyebrow">Votre brouillon structuré</p><h3 id="result-title">À reprendre, à votre façon.</h3></div>
-              <span class="result-index">SORTIE / 01</span>
+          <aside class="evaluation-guide">
+            <p class="eyebrow">PROTOCOLE DE COMPARAISON</p>
+            <ol>
+              <li>Choisissez le même modèle et les mêmes réglages pour A et B.</li>
+              <li>Copiez chaque prompt de test et exécutez-le dans votre outil habituel.</li>
+              <li>Collez les réponses ici, puis lancez les assertions fixes.</li>
+              <li>Relisez exactitude, utilité et cas limites avant de garder une version.</li>
+            </ol>
+            <label for="run-config">Modèle / réglages utilisés</label>
+            <input id="run-config" maxlength="160" placeholder="Ex. même modèle, même température">
+            <p class="assertion-warning"><strong>Important :</strong> une assertion réussie vérifie une condition précise, pas la qualité globale de la réponse.</p>
+            <div class="data-actions">
+              <button class="button button-outline" id="export-project" type="button">Exporter JSON</button>
+              <label class="button button-outline import-label" for="import-project">Importer JSON<input id="import-project" type="file" accept="application/json,.json"></label>
             </div>
-            <pre id="prompt-output" tabindex="0" aria-label="Consigne générée"></pre>
-            <div class="result-actions">
-              <button class="button button-dark" id="copy-button" type="button">Copier la consigne <span aria-hidden="true">▣</span></button>
-              <button class="text-button" id="edit-button" type="button">Modifier mon idée</button>
-            </div>
-            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
-          </section>
+          </aside>
         </div>
+
+        <div class="cases-toolbar">
+          <div><p class="eyebrow">JEU DE TEST</p><h3>Cas et résultats</h3></div>
+          <button class="button button-accent" id="evaluate-all" type="button">Évaluer les assertions <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="storage-status" id="storage-status" aria-live="polite"></p>
+        <p class="evaluation-summary" id="evaluation-summary" role="status" aria-live="polite">Ajoutez des cas de test pour comparer les versions.</p>
+        <div class="test-list" id="test-list"></div>
+        <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <a class="footer-brand" href="#top">clair<span class="brand-period">.</span></a>
-      <p>Un point de départ pour mieux formuler. Le jugement reste le vôtre.</p>
-      <a class="back-top" href="#top">Retour en haut ↑</a>
+    <footer class="site-footer section-wrap">
+      <a class="footer-brand" href="#top">PROMPT <span>LAB</span></a>
+      <p>Local par conception : vos prompts, cas et résultats restent dans ce navigateur.</p>
+      <div class="footer-links">
+        <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noreferrer">Prompt engineering ↗</a>
+        <a href="https://developers.openai.com/api/docs/guides/promptfoo-codex" target="_blank" rel="noreferrer">Évaluations avec Promptfoo ↗</a>
+      </div>
     </footer>
   </body>
 </html>
